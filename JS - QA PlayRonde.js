@@ -6,25 +6,28 @@ async function processVragen() {
 	const divs = document.querySelectorAll('div[id^="vragenrij_"]');
 	const l = divs.length;
 
-	//debugger;
+	debugger;
 
 	for (let i = 0; i < l; i++) {
-		processVraag(divs.item(i));
+
+		var bIfWait = processVraag(divs.item(i));
 		
-		var millisecs = randomGetal(4, 10) * 1000;
-		console.log(`Waiting ${millisecs} ms...`);
-		await sleep(millisecs);
+		if (bIfWait) {
+			var millisecs = randomGetal(4, 10) * 1000;
+			console.log(`Waiting ${millisecs} ms...`);
+			await sleep(millisecs);
+		}
 	}
 	console.log('Done');
 }
 
 async function processVraag(Vraag) {
-
+	var bWait = false;
 	const deel = Vraag.id.substring(10);
 	console.log('---> Vraag: ' + deel);
 	//console.log(Vraag.innerText);
 
-	await sleep(1000);
+	//await sleep(1000);
 
 	// DIV poll_xxx ophalen
 	const pollDiv = Vraag.querySelector("div#poll_" + deel);
@@ -60,6 +63,8 @@ async function processVraag(Vraag) {
 			const aantalScores = parseFloat(match[3]);
 
 			if (ifAnswered != "Beantwoord") {
+				let bWait = true;
+
 				if (aantalScores >= 3) {
 					console.log("Aantal Scores groter of gelijk aan 3");
 					if (ratingScore < 2) {
@@ -92,7 +97,7 @@ async function processVraag(Vraag) {
 				} else {
 					console.log("Aantal Scores kleiner dan 3 ==> Don't answer");
 					const vraagText = Vraag.querySelector("div > div.panel-body").firstChild;
-					const antwoordText = Vraag.querySelector("div#show_334152 > B").innerText
+					const antwoordText = Vraag.querySelector("div#show_334152 > B").innerText;
 					const antwoord = prompt(antwoordText + '\n' + vraagText + "\nWist ik?");
 					console.log("Mijn Antwoord " + antwoord);
 					if (antwoord) {
@@ -127,12 +132,14 @@ async function processVraag(Vraag) {
 				await sleep(millisecs);
 				const rate = Math.ceil(ratingScore);
 				Vraag.querySelector("form#rating_" + deel + " > input#ratevraag" + rate + "_" + deel).click();
+				let bWait = true;
 			}
 
 		}
 	}
 
 	console.log('Einde Vraag '+Vraag.id);
+	return bWait;
 }
 
 function randomGetal(min, max) {
