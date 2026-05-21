@@ -1,0 +1,143 @@
+function sleep(ms) {
+    return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+async function processVragen() {
+	const divs = document.querySelectorAll('div[id^="vragenrij_"]');
+	const l = divs.length;
+
+	//debugger;
+
+	for (let i = 0; i < l; i++) {
+		processVraag(divs.item(i));
+		
+		var millisecs = randomGetal(4, 10) * 1000;
+		console.log(`Waiting ${millisecs} ms...`);
+		await sleep(millisecs);
+	}
+	console.log('Done');
+}
+
+async function processVraag(Vraag) {
+
+	const deel = Vraag.id.substring(10);
+	console.log('---> Vraag: ' + deel);
+	//console.log(Vraag.innerText);
+
+	await sleep(1000);
+
+	// DIV poll_xxx ophalen
+	const pollDiv = Vraag.querySelector("div#poll_" + deel);
+	
+	// Rating-ID opbouwen
+	const ratingID = "mainrating_" + deel;
+	//console.log(ratingID);
+
+	// Span ophalen
+	const ratingSpan = Vraag.querySelector("span#"+ratingID);
+
+	const ifAnswered = Vraag.querySelector("button#clicktoshow_" + deel).firstChild.textContent.trim();
+	
+	//debugger;
+	
+	if (ratingSpan) {
+		const rating = ratingSpan.textContent.trim();
+		console.log("Rating="+rating);
+
+		// Formaat: <score>/5 (<aantal>)	
+		const match = rating.match(/^([^/]+)\/([^(]+)\(([^)]+)\)$/);
+
+		if (match) {
+			const eersteDeel = match[1];
+			const tweedeDeel = match[2];
+			const derdeDeel = match[3];
+
+			//console.log("1e deel="+eersteDeel);
+			//console.log("2e deel="+tweedeDeel);
+			//console.log("3e deel="+derdeDeel);
+
+			const ratingScore = parseFloat(match[1]);
+			const aantalScores = parseFloat(match[3]);
+
+			if (ifAnswered != "Beantwoord") {
+				if (aantalScores >= 3) {
+					console.log("Aantal Scores groter of gelijk aan 3");
+					if (ratingScore < 2) {
+						console.log("Score kleiner dan 2");
+				
+						if (pollDiv) {
+							// Eerste button-input onder deze div ophalen met value "Wist ik"	
+							const bWistIk = pollDiv.querySelector('input[type="button"][value="Wist ik"].btn-success');
+							if (bWistIk) {
+								console.log("Wist ik");
+								//Click the button
+								bWistIk.click();
+								//console.log("Button Wist ik geklikt:");
+							}
+						}
+					} else {
+						console.log("Score groter of gelijk aan 2");
+					
+						if (pollDiv) {
+							// Eerste button-input onder deze div ophalen met value "Wist ik niet"	
+							const bWistIkNiet = pollDiv.querySelector('input[type="button"][value="Wist ik niet"].btn-danger');
+							if (bWistIkNiet) {
+								console.log("Wist ik niet");
+								//Click the button
+								bWistIkNiet.click();
+								//console.log("Button Wist ik niet geklikt:");
+							}
+						}
+					}
+				} else {
+					console.log("Aantal Scores kleiner dan 3 ==> Don't answer");
+					const vraagText = Vraag.querySelector("div > div.panel-body").firstChild;
+					const antwoordText = Vraag.querySelector("div#show_334152 > B").innerText
+					const antwoord = prompt(antwoordText + '\n' + vraagText + "\nWist ik?");
+					console.log("Mijn Antwoord " + antwoord);
+					if (antwoord) {
+						if (pollDiv) {
+							// Eerste button-input onder deze div ophalen met value "Wist ik niet"	
+							bWistIkNiet = pollDiv.querySelector('input[type="button"][value="Wist ik niet"].btn-danger');
+							if (bWistIkNiet) {
+								console.log("Wist ik niet");
+								//Click the button
+								bWistIkNiet.click();
+								//console.log("Button Wist ik niet geklikt:");
+							}
+						}
+					} else {
+						if (pollDiv) {
+							// Eerste button-input onder deze div ophalen met value "Wist ik"	
+							bWistIk = pollDiv.querySelector('input[type="button"][value="Wist ik"].btn-success');
+							if (bWistIk) {
+								console.log("Wist ik");
+								//Click the button
+								bWistIk.click();
+								//console.log("Button Wist ik geklikt:");
+							}
+						}
+					}
+				}
+			}
+			
+			if (Vraag.querySelector("span#mainratingm_" + deel).style['display'] == '') {
+				//Beoordelen Moeilijkheid vraag
+				const millisecs = randomGetal(3, 6) * 1000;
+				await sleep(millisecs);
+				const rate = Math.ceil(ratingScore);
+				Vraag.querySelector("form#rating_" + deel + " > input#ratevraag" + rate + "_" + deel).click();
+			}
+
+		}
+	}
+
+	console.log('Einde Vraag '+Vraag.id);
+}
+
+function randomGetal(min, max) {
+	//willekeurig geheel getal terug tussen <min< en <max> (inclusief).
+	return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+processVragen();
