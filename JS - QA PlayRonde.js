@@ -23,23 +23,23 @@ async function processVragen() {
 
 async function processVraag(Vraag) {
 	var bWait = false;
-	const deel = Vraag.id.substring(10);
-	console.log('---> Vraag: ' + deel);
+	const VraagID = Vraag.id.substring(10);
+	console.log('---> Vraag: ' + VraagID);
 	//console.log(Vraag.innerText);
 
 	//await sleep(1000);
 
 	// DIV poll_xxx ophalen
-	const pollDiv = Vraag.querySelector("div#poll_" + deel);
+	const pollDiv = Vraag.querySelector("div#poll_" + VraagID);
 	
 	// Rating-ID opbouwen
-	const ratingID = "mainrating_" + deel;
+	const ratingID = "mainrating_" + VraagID;
 	//console.log(ratingID);
 
 	// Span ophalen
 	const ratingSpan = Vraag.querySelector("span#"+ratingID);
 
-	const ifAnswered = Vraag.querySelector("button#clicktoshow_" + deel).firstChild.textContent.trim();
+	const ifAnswered = Vraag.querySelector("button#clicktoshow_" + VraagID).firstChild.textContent.trim();
 	
 	//debugger;
 	
@@ -97,7 +97,7 @@ async function processVraag(Vraag) {
 				} else {
 					console.log("Aantal Scores kleiner dan 3 ==> Don't answer");
 					const vraagText = Vraag.querySelector("div > div.panel-body").firstChild;
-					const antwoordText = Vraag.querySelector("div#show_334152 > B").innerText;
+					const antwoordText = Vraag.querySelector("div#show_" + VraagID + " > B").innerText;
 					const antwoord = prompt(antwoordText + '\n' + vraagText + "\nWist ik?");
 					console.log("Mijn Antwoord " + antwoord);
 					if (antwoord) {
@@ -126,12 +126,12 @@ async function processVraag(Vraag) {
 				}
 			}
 			
-			if (Vraag.querySelector("span#mainratingm_" + deel).style['display'] == '') {
+			if (Vraag.querySelector("span#mainratingm_" + VraagID).style['display'] == '') {
 				//Beoordelen Moeilijkheid vraag
 				const millisecs = randomGetal(3, 6) * 1000;
 				await sleep(millisecs);
 				const rate = Math.ceil(ratingScore);
-				Vraag.querySelector("form#rating_" + deel + " > input#ratevraag" + rate + "_" + deel).click();
+				Vraag.querySelector("form#rating_" + VraagID + " > input#ratevraag" + rate + "_" + VraagID).click();
 				let bWait = true;
 			}
 
