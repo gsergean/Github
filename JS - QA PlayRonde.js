@@ -100,7 +100,7 @@ async function processVraag(Vraag) {
 					const antwoordText = Vraag.querySelector("div#show_" + VraagID + " > B").innerText;
 					const antwoord = prompt(antwoordText + '\n' + vraagText + "\nWist ik?");
 					console.log("Mijn Antwoord " + antwoord);
-					if (antwoord) {
+					if (!antwoord) {
 						if (pollDiv) {
 							// Eerste button-input onder deze div ophalen met value "Wist ik niet"	
 							bWistIkNiet = pollDiv.querySelector('input[type="button"][value="Wist ik niet"].btn-danger');
