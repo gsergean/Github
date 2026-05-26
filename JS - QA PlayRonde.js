@@ -67,8 +67,8 @@ async function processVraag(Vraag) {
 
 				if (aantalScores >= 3) {
 					console.log("Aantal Scores groter of gelijk aan 3");
-					if (ratingScore < 2.5) {
-						console.log("Score kleiner dan 2.5");
+					if (ratingScore < 2.75) {
+						console.log("Score kleiner dan 2.75");
 				
 						if (pollDiv) {
 							// Eerste button-input onder deze div ophalen met value "Wist ik"	
@@ -81,7 +81,7 @@ async function processVraag(Vraag) {
 							}
 						}
 					} else {
-						console.log("Score groter of gelijk aan 2.5");
+						console.log("Score groter of gelijk aan 2.75");
 					
 						if (pollDiv) {
 							// Eerste button-input onder deze div ophalen met value "Wist ik niet"	
