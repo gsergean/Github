@@ -96,7 +96,7 @@ async function processVraag(Vraag) {
 					}
 				} else {
 					console.log("Aantal Scores kleiner dan 3 ==> Don't answer");
-					const vraagText = Vraag.querySelector("div > div.panel-body").firstChild.textContent;
+					const vraagText = Vraag.querySelector("div > div.panel-body").firstElementChild.textContent;
 					const antwoordText = Vraag.querySelector("div#show_" + VraagID + " > B").innerText;
 					const antwoord = prompt(antwoordText + '\n' + vraagText + "\nWist ik?");
 					console.log("Mijn Antwoord " + antwoord);
