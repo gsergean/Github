@@ -93,7 +93,7 @@ function SaveWeekQuizPage() {
 		PrepareImages("knockoutquiz");
 		console.log("Execute: copyImages()");
 		copyImages();
-	} else if (pathArray[1] == "quiz") {
+	} else if (pathArray[1] == "quiz" || pathArray[1] == "speelquiz") {
 		console.log("Error ==> Wrong Function call");
 		return;
 	}
@@ -304,7 +304,7 @@ function SaveWeekQuizPage() {
 
 		crfile.addEventListener('click', function () {
 			var link = document.createElement('a');
-			if (	   pathArray[1] == "mcquiz"
+			if (   pathArray[1] == "mcquiz"
 				|| pathArray[1] == "muziekquiz"
 				|| pathArray[1] == "sportquiz"
 				|| pathArray[1] == "wetenschapsquiz"
@@ -351,7 +351,7 @@ function SaveWeekQuizPage() {
 function SaveQuizPage() {
 	var i, j, iNbrofElements, iNr, str, VraagID, baseRef, sHStr;
 	
-	if (pathArray[1] == "quiz") {
+	if (pathArray[1] == "quiz" || pathArray[1] == "speelquiz") {
 		console.log("Step 1");
 		let ChildCol = document.getElementsByClassName("panel panel-default");
 		iNbrofElements = ChildCol.length;
