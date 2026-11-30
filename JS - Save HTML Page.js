@@ -29,7 +29,7 @@ if (	   pathArray[1] == "mcquiz"
 	$.getScript("https://gsergean.github.io/Github/myscripts - challengequiz.js");
 } else if (pathArray[1] == "shootoutquiz" || pathArray[1] == "knockoutquiz") {
 	$.getScript("https://gsergean.github.io/Github/myscripts - shootknockoutquiz.js");
-} else if (pathArray[1] == "quiz") {
+} else if (pathArray[1] == "quiz" || pathArray[1] == "speelquiz") {
 	console.log("Quiz=" + pathArray[2]);
 	$.getScript("https://gsergean.github.io/Github/myscripts.js");
 } else {
@@ -37,7 +37,7 @@ if (	   pathArray[1] == "mcquiz"
 };
 
 setTimeout(function(){
-	if (pathArray[1] == "quiz") {
+	if (pathArray[1] == "quiz" || pathArray[1] == "speelquiz") {
 		console.log("Save Quiz Page");
 		SaveQuizPage();
 	} else {
