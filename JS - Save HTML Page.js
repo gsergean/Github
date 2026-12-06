@@ -645,14 +645,13 @@ function SaveQuizPage() {
 			if (pathArray.length == 3) {
 				if (pathArray[1] == "quiz") {
 					var fn = 'QAQuiz_' + pathArray[2] + '_R1' + '.html';
-				}
-				else if (pathArray[1] == "speelquiz"){
+				} else if (pathArray[1] == "speelquiz") {
 					var fn = 'QAQuiz_speelquiz_' + pathArray[2] + '_R1' + '.html';
 				};
 			} else if (pathArray.length == 4) {
 				if (pathArray[1] == "quiz") {
 					var fn = 'QAQuiz_' + pathArray[2] + '_R' + pathArray[3] + '.html';
-				else if (pathArray[1] == "speelquiz"){
+				} else if (pathArray[1] == "speelquiz") {
 					var fn = 'QAQuiz_speelquiz_' + pathArray[2] + '_R' + pathArray[3] + '.html';
 				};
 			} else if (pathArray.length > 4) {
