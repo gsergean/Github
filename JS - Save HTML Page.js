@@ -643,9 +643,18 @@ function SaveQuizPage() {
 		crfile.addEventListener('click', function () {
 			var link = document.createElement('a');
 			if (pathArray.length == 3) {
-				var fn = 'QAQuiz_' + pathArray[2] + '_R1' + '.html';
+				if (pathArray[1] == "quiz") {
+					var fn = 'QAQuiz_' + pathArray[2] + '_R1' + '.html';
+				}
+				else if (pathArray[1] == "speelquiz"){
+					var fn = 'QAQuiz_speelquiz_' + pathArray[2] + '_R1' + '.html';
+				};
 			} else if (pathArray.length == 4) {
-				var fn = 'QAQuiz_' + pathArray[2] + '_R' + pathArray[3] + '.html';
+				if (pathArray[1] == "quiz") {
+					var fn = 'QAQuiz_' + pathArray[2] + '_R' + pathArray[3] + '.html';
+				else if (pathArray[1] == "speelquiz"){
+					var fn = 'QAQuiz_speelquiz_' + pathArray[2] + '_R' + pathArray[3] + '.html';
+				};
 			} else if (pathArray.length > 4) {
 				console.log("Error Splitting " + window.location.pathname);
 			};
