@@ -98,7 +98,7 @@ async function processVraag(Vraag) {
 					console.log("Aantal Scores kleiner dan 3 ==> Don't answer");
 					const vraagText = Vraag.querySelector("div > div.panel-body").firstElementChild.textContent;
 					const antwoordText = Vraag.querySelector("div#show_" + VraagID + " > B").innerText;
-					const antwoord = prompt(antwoordText + '\n' + vraagText + "\nWist ik?");
+					const antwoord = prompt("Rating=" + ratingScore + " - " + antwoordText + '\n' + vraagText + "\nWist ik?");
 					console.log("Mijn Antwoord " + antwoord);
 					if (!antwoord) {
 						if (pollDiv) {
@@ -110,16 +110,56 @@ async function processVraag(Vraag) {
 								bWistIkNiet.click();
 								//console.log("Button Wist ik niet geklikt:");
 							}
+							ratingScore = 3;
 						}
 					} else {
 						if (pollDiv) {
-							// Eerste button-input onder deze div ophalen met value "Wist ik"	
-							bWistIk = pollDiv.querySelector('input[type="button"][value="Wist ik"].btn-success');
-							if (bWistIk) {
-								console.log("Wist ik");
-								//Click the button
-								bWistIk.click();
-								//console.log("Button Wist ik geklikt:");
+							if (isNaN(antwoord)){
+								//Anwoord is Alfanumeric
+								if (String(antwoord).toUpperCase() == "J" || String(antwoord).toUpperCase() == "Y"){
+									//Answer = J or Y =+> Wist ik
+									ratingScore = 2;
+									// Eerste button-input onder deze div ophalen met value "Wist ik"	
+									bWistIk = pollDiv.querySelector('input[type="button"][value="Wist ik"].btn-success');
+									if (bWistIk) {
+										console.log("Wist ik");
+										//Click the button
+										bWistIk.click();
+										//console.log("Button Wist ik geklikt:");
+									}
+								} else {
+									// Eerste button-input onder deze div ophalen met value "Wist ik niet"	
+									bWistIkNiet = pollDiv.querySelector('input[type="button"][value="Wist ik niet"].btn-danger');
+									if (bWistIkNiet) {
+										console.log("Wist ik niet");
+										//Click the button
+										bWistIkNiet.click();
+										//console.log("Button Wist ik niet geklikt:");
+									}
+									ratingScore = 3;
+								}
+							} else {
+								//Anwoord is Numeric
+								if (Math.abs(antwoord) >= 3){
+									// Eerste button-input onder deze div ophalen met value "Wist ik niet"	
+									bWistIkNiet = pollDiv.querySelector('input[type="button"][value="Wist ik niet"].btn-danger');
+									if (bWistIkNiet) {
+										console.log("Wist ik niet");
+										//Click the button
+										bWistIkNiet.click();
+										//console.log("Button Wist ik niet geklikt:");
+									}
+								} else {
+									// Eerste button-input onder deze div ophalen met value "Wist ik"	
+									bWistIk = pollDiv.querySelector('input[type="button"][value="Wist ik"].btn-success');
+									if (bWistIk) {
+										console.log("Wist ik");
+										//Click the button
+										bWistIk.click();
+										//console.log("Button Wist ik geklikt:");
+									}
+								}
+								ratingScore = Math.min(Math.abs(antwoord), 5);
 							}
 						}
 					}
